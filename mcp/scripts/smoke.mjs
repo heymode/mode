@@ -117,6 +117,12 @@ await step("tap by text opens Network & internet", async () => {
   return t;
 });
 
+await step("wait_for gone", async () => {
+  const t = textOf(await ok("wait_for", { text: "zzzz-not-on-screen", gone: true, timeout_s: 3 }));
+  check(/is gone/.test(t), t);
+  return t;
+});
+
 await step("press back returns to Settings' first page", async () => {
   await ok("press", { key: "back" });
   await ok("wait_for", { text: "Search Settings", timeout_s: 10 });

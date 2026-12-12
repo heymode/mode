@@ -483,14 +483,17 @@ export function createServer(): McpServer {
         tries++;
         let hits: UiElement[] = [];
         let scale = 1;
+        let read = false;
         try {
           const r = await device.screen();
           scale = r.scale;
           hits = findElements(r.screen.elements, args.text);
+          read = true;
         } catch (e) {
-          if (Date.now() > deadline) throw e; // a screen that won't settle: keep trying until time's up
+          if (Date.now() > deadline) throw e; // the screen couldn't be read: keep trying until time's up
         }
-        const done = args.gone ? hits.length === 0 : hits.length > 0;
+        // A screen we couldn't read says nothing either way: it doesn't mean the text is gone.
+        const done = read && (args.gone ? hits.length === 0 : hits.length > 0);
         if (done) {
           if (args.gone) return `"${args.text}" is gone from the screen.`;
           return [`Found "${args.text}":`, ...hits.slice(0, 10).map((h) => formatElement(h, scale)), ...notes].join("\n");

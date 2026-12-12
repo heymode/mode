@@ -134,6 +134,19 @@ await step("scroll down reveals more of Settings, scroll up goes back", async ()
   return `${newRows} new lines after scrolling down`;
 });
 
+await step("screen reads About, whose up-time clock never lets the screen settle", async () => {
+  for (let i = 0; i < 6; i++) {
+    const t = textOf(await ok("screen"));
+    if (/"About (emulated device|phone|device)"/.test(t)) break;
+    await ok("scroll", { direction: "down", distance: 0.9 });
+  }
+  await ok("tap", { text: "About" });
+  const t = textOf(await ok("wait_for", { text: "Android version", timeout_s: 10 }));
+  await ok("press", { key: "back" });
+  await ok("open_app", { app: "Settings", fresh: true });
+  return t.split("\n")[1];
+});
+
 await step("tap by element number opens search", async () => {
   const t = textOf(await ok("screen"));
   const line = t.split("\n").find((l) => l.includes('"Search Settings"'));

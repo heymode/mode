@@ -1,7 +1,7 @@
 /**
- * One Android device, driven with adb only: screenshots (screencap), the UI tree
- * (uiautomator dump), touches and keys (input), apps (cmd package, am), and text
- * (input text, or the clipboard helper for anything that isn't plain ASCII).
+ * One Android device, driven with adb only: screenshots (screencap), the UI tree (the helper's
+ * Dump, else uiautomator dump), touches and keys (input), apps (cmd package, am), and text
+ * (input text, or the helper's clipboard for anything that isn't plain ASCII).
  *
  * Coordinates: everything the agent sees and sends is in the screenshot's pixels, the device's
  * pixels times [scale]. The agent can read a point off the image and tap it; nobody multiplies.
@@ -20,8 +20,10 @@ import { type CompactScreen, compactScreen } from "./uitree.js";
 /** The screenshot's long side, in pixels. 1024 keeps an image near 600 tokens and text readable. */
 export const MAX_SIDE = clampInt(process.env.MODE_MCP_MAX_SIDE, 1024, 320, 4096);
 
-/** Where the clipboard helper lives on the device (the shell user can write here). */
-const CLIP_DEX_REMOTE = "/data/local/tmp/mode-mcp-clip.dex";
+/** Where the helper (android/Clip.java, android/Dump.java) lives on the device: the shell user can write here. */
+const HELPER_REMOTE = "/data/local/tmp/mode-mcp-helper.dex";
+/** Where screen dumps go on the device. */
+const UI_XML_REMOTE = "/data/local/tmp/mode-mcp-ui.xml";
 /** Labels are read only from resource tables this size or smaller (bigger ones are system apps we know). */
 const MAX_ARSC_BYTES = 24 * 1024 * 1024;
 /** Time to spend reading labels on one list_apps; the rest use their package name until next time. */
@@ -79,7 +81,9 @@ export class Device {
   private size: { width: number; height: number } | null = null;
   private last: { screen: CompactScreen; scale: number } | null = null;
   private apps: { at: number; list: App[]; entries: LauncherEntry[] } | null = null;
-  private clipReady = false;
+  private helperReady = false;
+  /** MODE_MCP_DUMP=uiautomator uses the stock command only (slower, but nothing of ours runs on the phone). */
+  private helperDumpBroken = process.env.MODE_MCP_DUMP === "uiautomator";
   private queue: Promise<unknown> = Promise.resolve();
 
   constructor(serial: string) {
@@ -194,18 +198,40 @@ export class Device {
     return { png: shot.png, width: shot.width, height: shot.height, notes };
   }
 
-  /** The UI tree as XML, from uiautomator. Retries once when the screen won't settle. */
-  async dumpXml(): Promise<string> {
+  /**
+   * The UI tree as XML. First with the helper's Dump (the phone's own uiautomator classes, but a
+   * 300 ms idle wait instead of a full second, and a dump even if the screen never settles); if
+   * that can't run on this phone, with `uiautomator dump`, which fails on screens that keep changing.
+   * [busy]: the screen was still changing when it was read.
+   */
+  async dumpXml(): Promise<{ xml: string; busy: boolean }> {
+    if (!this.helperDumpBroken) {
+      try {
+        await this.ensureHelper();
+        const out = (
+          await this.execOut(
+            "mkdir -p /data/local/tmp/dalvik-cache && " +
+              `ANDROID_DATA=/data/local/tmp CLASSPATH=/system/framework/uiautomator.jar:${HELPER_REMOTE} ` +
+              `app_process / app.heymode.mcp.Dump ${UI_XML_REMOTE} && cat ${UI_XML_REMOTE}`,
+            30_000,
+          )
+        ).toString("utf8");
+        const at = out.indexOf("<?xml");
+        if (out.startsWith("ok") && at >= 0) return { xml: out.slice(at), busy: out.startsWith("ok busy") };
+        this.helperDumpBroken = true; // this phone's uiautomator classes differ: use the command from now on
+      } catch (e) {
+        if (e instanceof UserError && /isn't connected|offline|Allow/.test(e.message)) throw e;
+        this.helperDumpBroken = true;
+      }
+    }
     let lastError = "";
     for (let attempt = 0; attempt < 2; attempt++) {
       if (attempt > 0) await sleep(700);
       // /dev/tty writes the XML straight to us; some phones refuse it, so fall back to a file.
       const cmd =
-        attempt === 0
-          ? "uiautomator dump /dev/tty"
-          : "uiautomator dump /data/local/tmp/mode-mcp-ui.xml >/dev/null && cat /data/local/tmp/mode-mcp-ui.xml";
+        attempt === 0 ? "uiautomator dump /dev/tty" : `uiautomator dump ${UI_XML_REMOTE} >/dev/null && cat ${UI_XML_REMOTE}`;
       const out = (await this.execOut(cmd, 30_000)).toString("utf8");
-      if (out.includes("<hierarchy")) return out;
+      if (out.includes("<hierarchy")) return { xml: out, busy: false };
       lastError = out.trim();
     }
     if (/idle state/i.test(lastError)) {
@@ -217,10 +243,22 @@ export class Device {
     throw new UserError(`Android couldn't read the screen's layout (${firstLine(lastError) || "no output"}). Use screenshot instead.`);
   }
 
+  /** Copies the helper to the phone once per session. */
+  private async ensureHelper() {
+    if (this.helperReady) return;
+    const r = await runAdb(["-s", this.serial, "push", helperPath(), HELPER_REMOTE], 20_000);
+    if (r.code !== 0) {
+      throw deviceFailure(this.serial, r.stderr) ?? new UserError(`Couldn't copy Mode MCP's helper to the phone: ${firstLine(r.stderr)}`);
+    }
+    this.helperReady = true;
+  }
+
   async screen(): Promise<{ screen: CompactScreen; scale: number; notes: string[] }> {
     const notes = await this.wakeAndCheck();
-    const screen = compactScreen(await this.dumpXml());
+    const { xml, busy } = await this.dumpXml();
+    const screen = compactScreen(xml);
     const scale = await this.scale();
+    if (busy) notes.push("The screen was still changing (an animation, a clock or a video), so this is a snapshot.");
     this.last = { screen, scale };
     return { screen, scale, notes };
   }
@@ -293,14 +331,9 @@ export class Device {
 
   /** Puts [text] on the clipboard with the helper, then pastes it into the focused field. */
   async paste(text: string) {
-    if (!this.clipReady) {
-      const local = clipDexPath();
-      const r = await runAdb(["-s", this.serial, "push", local, CLIP_DEX_REMOTE], 20_000);
-      if (r.code !== 0) throw new UserError(`Couldn't copy the text helper to the phone: ${firstLine(r.stderr)}`);
-      this.clipReady = true;
-    }
+    await this.ensureHelper();
     const b64 = Buffer.from(text, "utf8").toString("base64");
-    const r = await this.shell(`CLASSPATH=${CLIP_DEX_REMOTE} app_process / app.heymode.mcp.Clip ${b64}`, 20_000);
+    const r = await this.shell(`CLASSPATH=${HELPER_REMOTE} app_process / app.heymode.mcp.Clip ${b64}`, 20_000);
     if (!r.out.includes("ok")) {
       throw new UserError(
         `Couldn't put the text on the phone's clipboard (${firstLine(r.out + r.err) || "no answer"}), so text with ` +
@@ -450,10 +483,10 @@ function saveLabelCache(cache: Record<string, string>) {
   }
 }
 
-/** The helper ships next to dist/ in the package: <package>/assets/mode-mcp-clip.dex. */
-function clipDexPath(): string {
+/** The helper ships next to dist/ in the package: <package>/assets/mode-mcp-helper.dex. */
+function helperPath(): string {
   const here = dirname(fileURLToPath(import.meta.url));
-  return join(here, "..", "assets", "mode-mcp-clip.dex");
+  return join(here, "..", "assets", "mode-mcp-helper.dex");
 }
 
 export function sleep(ms: number) {

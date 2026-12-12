@@ -9,7 +9,7 @@ import java.lang.reflect.Method;
 /**
  * Puts text on the phone's clipboard, run as the shell user:
  *
- *     CLASSPATH=/data/local/tmp/mode-mcp-clip.dex app_process / app.heymode.mcp.Clip <base64 of UTF-8 text>
+ *     CLASSPATH=/data/local/tmp/mode-mcp-helper.dex app_process / app.heymode.mcp.Clip <base64 of UTF-8 text>
  *
  * The server then sends PASTE to the focused field. This is how Mode MCP types text
  * that `input text` can't (accents, Hindi, emoji): `input text` only knows the
@@ -21,7 +21,7 @@ import java.lang.reflect.Method;
  * then attributionTag, then deviceId), so the method is found by reflection and its
  * arguments are filled by type. Prints "ok", or "error <what>" and exits 1.
  *
- * Built by build-clip.sh into ../assets/mode-mcp-clip.dex.
+ * Built by build-helper.sh into ../assets/mode-mcp-helper.dex.
  */
 public final class Clip {
     private Clip() {}

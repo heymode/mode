@@ -23,6 +23,7 @@ Environment:
   ADB_PATH             full path to adb, if it isn't on PATH or in the Android SDK
   ANDROID_SERIAL       the device to use
   MODE_MCP_MAX_SIDE    screenshot size: its long side in pixels (default 1024)
+  MODE_MCP_DUMP        set to "uiautomator" to read the screen with the stock uiautomator dump (slower)
 `;
 
 async function doctor(): Promise<number> {

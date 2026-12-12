@@ -1,0 +1,52 @@
+{
+  "name": "@heymode/mcp",
+  "version": "0.1.0",
+  "description": "Let your coding agent use your Android phone: an MCP server that drives a real Android phone or emulator over adb.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "mode-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heymode/mode.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://github.com/heymode/mode/tree/main/mcp#readme",
+  "keywords": [
+    "mcp",
+    "android",
+    "adb",
+    "claude",
+    "codex",
+    "cursor",
+    "agent",
+    "phone"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "pngjs": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/pngjs": "^6.0.5",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7"
+  }
+}

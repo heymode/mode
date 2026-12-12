@@ -1,0 +1,248 @@
+5 activities found:
+  Activity #0:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    ActivityInfo:
+      name=com.android.camera.CameraLauncher
+      packageName=com.android.camera2
+      labelRes=0x7f0f0019 nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=false
+      taskAffinity=com.android.camera.CameraActivity targetActivity=com.android.camera.CameraActivity persistableMode=PERSIST_ROOT_ONLY
+      launchMode=LAUNCH_SINGLE_TASK flags=0x10204 privateFlags=0x2 theme=0x7f10002a
+      screenOrientation=-1 configChanges=0x44fb softInputMode=0x23
+      lockTaskLaunchMode=LOCK_TASK_LAUNCH_MODE_DEFAULT
+      resizeMode=RESIZE_MODE_UNRESIZEABLE
+      knownActivityEmbeddingCerts={}
+      requireContentUriPermissionFromCaller=CONTENT_URI_PERMISSION_NONE
+      ApplicationInfo:
+        name=com.android.camera.app.CameraApp
+        packageName=com.android.camera2
+        labelRes=0x7f0f0019 nonLocalizedLabel=null icon=0x7f0d0001 banner=0x0
+        className=com.android.camera.app.CameraApp
+        processName=com.android.camera2
+        taskAffinity=com.android.camera2
+        uid=10160 flags=0x30dbbc45 privateFlags=0x8c080800 theme=0x7f10002a
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/product/app/Camera2/Camera2.apk
+        resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-MlZh.frro, /data/resource-cache/com.android.systemui-accent-fyw4.frro, /data/resource-cache/com.android.systemui-dynamic-vOLU.frro]
+        seinfo=default:targetSdkVersion=1000:partition=product
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.android.camera2
+        deviceProtectedDataDir=/data/user_de/0/com.android.camera2
+        credentialProtectedDataDir=/data/user/0/com.android.camera2
+        sharedLibraryFiles=[/system/framework/org.apache.http.legacy.jar]
+        enabled=true minSdkVersion=37 targetSdkVersion=1000 versionCode=20002000 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        enableOnBackInvokedCallback=false
+        allowCrossUidActivitySwitchFromBelow=true
+        mPageSizeAppCompatFlags=0
+        isAppLockSupported=false
+        isAppLockEnabled=false
+        createTimestamp=1032360
+  Activity #1:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    ActivityInfo:
+      name=com.google.android.apps.chrome.Main
+      packageName=com.android.chrome
+      splitName=chrome
+      enabled=true exported=true directBootAware=false
+      taskAffinity=com.android.chrome targetActivity=org.chromium.chrome.browser.ChromeTabbedActivity persistableMode=PERSIST_ROOT_ONLY
+      launchMode=LAUNCH_SINGLE_INSTANCE_PER_TASK flags=0x710000 privateFlags=0x2 theme=0x7f150709
+      screenOrientation=-1 configChanges=0x40005ffb softInputMode=0x10
+      lockTaskLaunchMode=LOCK_TASK_LAUNCH_MODE_DEFAULT
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      knownActivityEmbeddingCerts={}
+      requireContentUriPermissionFromCaller=CONTENT_URI_PERMISSION_NONE
+      ApplicationInfo:
+        name=org.chromium.chrome.browser.base.SplitChromeApplication
+        packageName=com.android.chrome
+        labelRes=0x7f1403f6 nonLocalizedLabel=null icon=0x7f090415 banner=0x0
+        className=org.chromium.chrome.browser.base.SplitChromeApplication
+        processName=com.android.chrome
+        taskAffinity=com.android.chrome
+        uid=10161 flags=0x20cbbec5 privateFlags=0x8c089100 theme=0x0
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/data/app/~~7IpxDvBmCOzFSc3UmteMIA==/com.android.chrome-QIZqS6XiJnoBXnDDdYGeiw==/base.apk
+        splitSourceDirs=[/data/app/~~7IpxDvBmCOzFSc3UmteMIA==/com.android.chrome-QIZqS6XiJnoBXnDDdYGeiw==/split_chrome.apk, /data/app/~~7IpxDvBmCOzFSc3UmteMIA==/com.android.chrome-QIZqS6XiJnoBXnDDdYGeiw==/split_config.en.apk, /data/app/~~7IpxDvBmCOzFSc3UmteMIA==/com.android.chrome-QIZqS6XiJnoBXnDDdYGeiw==/split_dev_ui.apk, /data/app/~~7IpxDvBmCOzFSc3UmteMIA==/com.android.chrome-QIZqS6XiJnoBXnDDdYGeiw==/split_on_demand.apk, /data/app/~~7IpxDvBmCOzFSc3UmteMIA==/com.android.chrome-QIZqS6XiJnoBXnDDdYGeiw==/split_stack_unwinder.apk]
+        resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-MlZh.frro, /data/resource-cache/com.android.systemui-accent-fyw4.frro, /data/resource-cache/com.android.systemui-dynamic-vOLU.frro]
+        seinfo=default:targetSdkVersion=36:partition=product
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.android.chrome
+        deviceProtectedDataDir=/data/user_de/0/com.android.chrome
+        credentialProtectedDataDir=/data/user/0/com.android.chrome
+        sharedLibraryFiles=[/system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        splitClassLoaderNames=[null, null, null, null, null]
+        enabled=true minSdkVersion=32 targetSdkVersion=36 versionCode=807807904 targetSandboxVersion=1
+        manageSpaceActivityName=org.chromium.chrome.browser.site_settings.ManageSpaceActivity
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        networkSecurityConfigRes=0x7f18003e
+        category=7
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        memtagMode=1
+        nativeHeapZeroInitialized=0
+        localeConfigRes=0x7f180036
+        enableOnBackInvokedCallback=true
+        allowCrossUidActivitySwitchFromBelow=true
+        mPageSizeAppCompatFlags=0
+        isAppLockSupported=false
+        isAppLockEnabled=false
+        createTimestamp=1032360
+  Activity #2:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    ActivityInfo:
+      name=com.android.settings.Settings
+      packageName=com.android.settings
+      labelRes=0x7f141bd8 nonLocalizedLabel=null icon=0x0 banner=0x0
+      enabled=true exported=true directBootAware=true
+      taskAffinity=com.android.settings.root targetActivity=com.android.settings.homepage.SettingsHomepageActivity persistableMode=PERSIST_ROOT_ONLY
+      launchMode=LAUNCH_MULTIPLE flags=0x310200 privateFlags=0x2 theme=0x7f1505d6
+      screenOrientation=-1 configChanges=0x4dfb softInputMode=0x0
+      lockTaskLaunchMode=LOCK_TASK_LAUNCH_MODE_DEFAULT
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      knownActivityEmbeddingCerts={}
+      requireContentUriPermissionFromCaller=CONTENT_URI_PERMISSION_NONE
+      ApplicationInfo:
+        name=com.google.android.settings.generalaccess.SettingsGoogleGeneralAccessApplication
+        packageName=com.android.settings
+        labelRes=0x7f141bd7 nonLocalizedLabel=null icon=0x7f080351 banner=0x0
+        className=com.google.android.settings.generalaccess.SettingsGoogleGeneralAccessApplication
+        processName=com.android.settings
+        taskAffinity=com.android.settings
+        uid=1000 flags=0x38cbbe45 privateFlags=0x8c701178 theme=0x7f1505d2
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk
+        resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /product/overlay/SettingsGoogle__sdk_gphone16k_arm64__auto_generated_rro_product.apk]
+        overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-MlZh.frro, /data/resource-cache/com.android.systemui-accent-fyw4.frro, /data/resource-cache/com.android.systemui-dynamic-vOLU.frro, /product/overlay/SettingsGoogle__sdk_gphone16k_arm64__auto_generated_rro_product.apk]
+        seinfo=platform:privapp:targetSdkVersion=37:partition=system_ext
+        seinfoUser=:complete
+        dataDir=/data/user_de/0/com.android.settings
+        deviceProtectedDataDir=/data/user_de/0/com.android.settings
+        credentialProtectedDataDir=/data/user/0/com.android.settings
+        sharedLibraryFiles=[/system/framework/org.apache.http.legacy.jar, /system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        enabled=true minSdkVersion=37 targetSdkVersion=37 versionCode=37 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        HiddenApiEnforcementPolicy=0
+        usesNonSdkApi=true
+        allowsPlaybackCapture=true
+        gwpAsanMode=1
+        nativeHeapZeroInitialized=0
+        enableOnBackInvokedCallback=true
+        allowCrossUidActivitySwitchFromBelow=true
+        mPageSizeAppCompatFlags=0
+        isAppLockSupported=false
+        isAppLockEnabled=false
+        createTimestamp=1032360
+  Activity #3:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    ActivityInfo:
+      name=com.android.vending.AssetBrowserActivity
+      packageName=com.android.vending
+      labelRes=0x7f140b98 nonLocalizedLabel=null icon=0x7f110005 banner=0x0
+      enabled=true exported=true directBootAware=false
+      taskAffinity=com.android.vending targetActivity=com.google.android.finsky.activities.MainActivity persistableMode=PERSIST_ROOT_ONLY
+      launchMode=LAUNCH_SINGLE_TASK flags=0x110200 privateFlags=0x2 theme=0x7f1502f5
+      screenOrientation=-1 configChanges=0x407b softInputMode=0x0
+      lockTaskLaunchMode=LOCK_TASK_LAUNCH_MODE_DEFAULT
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      knownActivityEmbeddingCerts={}
+      requireContentUriPermissionFromCaller=CONTENT_URI_PERMISSION_NONE
+      ApplicationInfo:
+        name=com.google.android.finsky.application.classic.ClassicApplication
+        packageName=com.android.vending
+        labelRes=0x7f1401e9 nonLocalizedLabel=null icon=0x7f110005 banner=0x0
+        className=com.google.android.finsky.application.classic.ClassicApplication
+        processName=com.android.vending
+        taskAffinity=com.android.vending
+        uid=10152 flags=0x20cabec5 privateFlags=0xac081118 theme=0x0
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/base.apk
+        splitSourceDirs=[/data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/split_config.arm64_v8a.apk, /data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/split_config.en.apk, /data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/split_phonesky_data_loader.apk, /data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/split_phonesky_data_loader.config.arm64_v8a.apk, /data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/split_phonesky_webrtc_native_lib.apk, /data/app/~~UqpCNFAysJE07z0RfcjN_A==/com.android.vending-DYNI3f72pmh_DkDyiURPOA==/split_phonesky_webrtc_native_lib.config.arm64_v8a.apk]
+        resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-MlZh.frro, /data/resource-cache/com.android.systemui-accent-fyw4.frro, /data/resource-cache/com.android.systemui-dynamic-vOLU.frro]
+        seinfo=default:privapp:targetSdkVersion=37:partition=product
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.android.vending
+        deviceProtectedDataDir=/data/user_de/0/com.android.vending
+        credentialProtectedDataDir=/data/user/0/com.android.vending
+        sharedLibraryFiles=[/system/framework/org.apache.http.legacy.jar, /system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        splitClassLoaderNames=[null, null, null, null, null, null]
+        enabled=true minSdkVersion=34 targetSdkVersion=37 versionCode=85421240 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        category=7
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        nativeHeapZeroInitialized=0
+        localeConfigRes=0x7f180020
+        enableOnBackInvokedCallback=true
+        allowCrossUidActivitySwitchFromBelow=true
+        mPageSizeAppCompatFlags=0
+        isAppLockSupported=false
+        isAppLockEnabled=false
+        createTimestamp=1032360
+  Activity #4:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+    ActivityInfo:
+      name=com.google.android.apps.docs.app.NewMainProxyActivity
+      packageName=com.google.android.apps.docs
+      enabled=true exported=true directBootAware=false
+      taskAffinity=com.google.android.apps.docs targetActivity=com.google.android.apps.docs.drive.startup.StartupActivity persistableMode=PERSIST_ROOT_ONLY
+      launchMode=LAUNCH_MULTIPLE flags=0x10200 privateFlags=0x2 theme=0x7f150239
+      screenOrientation=-1 configChanges=0x407b softInputMode=0x0
+      lockTaskLaunchMode=LOCK_TASK_LAUNCH_MODE_DEFAULT
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      knownActivityEmbeddingCerts={}
+      requireContentUriPermissionFromCaller=CONTENT_URI_PERMISSION_NONE
+      ApplicationInfo:
+        name=com.google.android.apps.docs.drive.DriveApplication
+        packageName=com.google.android.apps.docs
+        labelRes=0x7f140944 nonLocalizedLabel=null icon=0x7f0804d8 banner=0x0
+        className=com.google.android.apps.docs.drive.DriveApplication
+        processName=com.google.android.apps.docs
+        taskAffinity=com.google.android.apps.docs
+        uid=10162 flags=0x20cbbec5 privateFlags=0x8c081110 theme=0x0
+        requiresSmallestWidthDp=0 compatibleWidthLimitDp=0 largestWidthLimitDp=0
+        sourceDir=/data/app/~~xr32lf6jgwUGkHxLZmBdfQ==/com.google.android.apps.docs-tNVRT7u1po8yAPrjWimP2A==/base.apk
+        splitSourceDirs=[/data/app/~~xr32lf6jgwUGkHxLZmBdfQ==/com.google.android.apps.docs-tNVRT7u1po8yAPrjWimP2A==/split_config.arm64_v8a.apk, /data/app/~~xr32lf6jgwUGkHxLZmBdfQ==/com.google.android.apps.docs-tNVRT7u1po8yAPrjWimP2A==/split_config.en.apk, /data/app/~~xr32lf6jgwUGkHxLZmBdfQ==/com.google.android.apps.docs-tNVRT7u1po8yAPrjWimP2A==/split_config.xxxhdpi.apk]
+        resourceDirs=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk]
+        overlayPaths=[/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk, /data/resource-cache/com.android.systemui-neutral-MlZh.frro, /data/resource-cache/com.android.systemui-accent-fyw4.frro, /data/resource-cache/com.android.systemui-dynamic-vOLU.frro]
+        seinfo=default:targetSdkVersion=37:partition=product
+        seinfoUser=:complete
+        dataDir=/data/user/0/com.google.android.apps.docs
+        deviceProtectedDataDir=/data/user_de/0/com.google.android.apps.docs
+        credentialProtectedDataDir=/data/user/0/com.google.android.apps.docs
+        sharedLibraryFiles=[/system_ext/framework/androidx.window.extensions.jar, /system_ext/framework/androidx.window.sidecar.jar]
+        splitClassLoaderNames=[null, null, null]
+        enabled=true minSdkVersion=32 targetSdkVersion=37 versionCode=214733669 targetSandboxVersion=1
+        supportsRtl=true
+        fullBackupContent=true
+        crossProfile=false
+        networkSecurityConfigRes=0x7f170046
+        category=7
+        HiddenApiEnforcementPolicy=2
+        usesNonSdkApi=false
+        allowsPlaybackCapture=true
+        gwpAsanMode=1
+        nativeHeapZeroInitialized=0
+        localeConfigRes=0x7f170040
+        enableOnBackInvokedCallback=false
+        allowCrossUidActivitySwitchFromBelow=false
+        mPageSizeAppCompatFlags=0
+        isAppLockSupported=false
+        isAppLockEnabled=false
+        createTimestamp=1032360

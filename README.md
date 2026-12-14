@@ -13,7 +13,8 @@ your apps until it’s done, then tells you how it went.
 
 <a href="https://heymode.app/download/mac"><img src="https://img.shields.io/badge/Download_Mode_installer_for_Mac-1A1A1F?style=for-the-badge&logo=apple&logoColor=white" alt="Download Mode installer for Mac" height="44"></a>&nbsp;&nbsp;<a href="#on-android"><img src="https://img.shields.io/badge/Install_Mode_for_Android-1A1A1F?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Install Mode for Android" height="44"></a>&nbsp;&nbsp;<a href="https://heymode.app"><img src="https://img.shields.io/badge/heymode.app-FF6B3D?style=for-the-badge&logo=safari&logoColor=white" alt="Website: heymode.app" height="44"></a>&nbsp;&nbsp;<a href="#see-it-in-action"><img src="https://img.shields.io/badge/Watch_the_film-F5F3EF?style=for-the-badge&logo=youtube&logoColor=FF6B3D" alt="Watch the film" height="44"></a>
 
-<sub>Free and open source · iPhone on iOS 27 · Android 13 and later · Your own ChatGPT, Claude or OpenRouter</sub>
+<sub>Free and open source · iPhone on iOS 27 · Android 13 and later · Your own ChatGPT, Claude or OpenRouter</sub><br>
+<sub>New demos and updates: <a href="https://x.com/piyushsinha1998">@piyushsinha1998 on X</a></sub>
 
 <br><br>
 
@@ -383,6 +384,8 @@ background mode needs Android 14 and Wi-Fi.
 <div align="center">
 
 **Building Mode or curious how it works?** Start with [DEVELOPERS.md](DEVELOPERS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Follow along:** demos, releases and what’s next, on [X @piyushsinha1998](https://x.com/piyushsinha1998).
 
 <sub>Apache License 2.0 · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Notices](NOTICE)</sub><br>
 <sub>Mode is not affiliated with Apple, OpenAI, Anthropic, OpenRouter or any voice provider. iPhone and iOS are trademarks of Apple Inc.</sub>

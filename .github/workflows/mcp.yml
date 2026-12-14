@@ -1,0 +1,46 @@
+# Tests for Mode MCP (mcp/), the MCP server that lets a coding agent drive an Android phone over adb.
+# Runs only when its files change, so other pull requests don't pay for it. Offline: no phone or
+# emulator, just the parsers, the typing plan and the server's tool list, on the oldest and the
+# current Node it supports. Run by hand from Actions → Mode MCP → Run workflow.
+name: Mode MCP
+
+on:
+  pull_request:
+    paths:
+      - "mcp/**"
+      - ".github/workflows/mcp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22"]
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - run: npm ci
+      - name: Type check and build
+        run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: The server starts, and the package has what npx needs
+        run: |
+          node dist/index.js --version
+          node dist/index.js --help > /dev/null
+          contents=$(npm pack --dry-run 2>&1)
+          for f in dist/index.js dist/server.js assets/mode-mcp-helper.dex README.md; do
+            echo "$contents" | grep -q " $f\$" || { echo "the package is missing $f"; exit 1; }
+          done
